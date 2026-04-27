@@ -154,8 +154,8 @@ class ParticleSystem(object):
         particle.sp.y=particle.y
         particle.sp.scale=particle.scale
         particle.sp.rotation=math.degrees(particle.rotation)
-        particle.sp.color=tuple([i*255 for i in particle.color[0:3]])
-        particle.sp.opacity=particle.color[3]*255
+        particle.sp.color=tuple([int(i*255) for i in particle.color[0:3]])
+        particle.sp.opacity=int(particle.color[3]*255)
 
     def _parse_json_config(self,config):
         import json

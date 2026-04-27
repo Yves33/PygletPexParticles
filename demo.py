@@ -4,6 +4,11 @@ from pyglet.gl import *
 import random
 from particlesystem import ParticleSystem
 
+class SpeedSprite(pyglet.sprite.Sprite):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.speed=pyglet.math.Vec2(0,0)
+        
 class HelloWorldWindow(pyglet.window.Window):
     def __init__(self):
         super().__init__()
@@ -20,7 +25,7 @@ class HelloWorldWindow(pyglet.window.Window):
         self.earth = pyglet.image.Animation.from_image_sequence(image_grid, duration=0.025)
         self.sprites=[]
         for _ in range(2):
-            sprite= pyglet.sprite.Sprite(img=self.earth)
+            sprite= SpeedSprite(img=self.earth)
             sprite.update(scale_x=0.5,scale_y=0.5,x=random.randint(64,self._width),y=random.randint(128,self._height-64))
             sprite.speed=pyglet.math.Vec2(random.random()*4-2,0)
             sprite.pos=pyglet.math.Vec2(sprite.x,sprite.y)
@@ -58,15 +63,18 @@ class HelloWorldWindow(pyglet.window.Window):
                     ps.runfor()
                     self.emitters.append(ps)
         for sprite in self.sprites:
-            sprite.speed.y-=0.005
+            #sprite.speed.y-=0.005
+            sprite.speed=pyglet.math.Vec2(sprite.speed.x,sprite.speed.y-0.005)
             if sprite.pos.x<64 or sprite.pos.x>self._width-64:
-                sprite.speed.x=-sprite.speed.x
-                sprite.pos.x=sprite.pos.x+sprite.speed.x
+                sprite.speed=pyglet.math.Vec2(-sprite.speed.x,sprite.speed.y)
+                sprite.pos=pyglet.math.Vec2(sprite.pos.x+sprite.speed.x,sprite.pos.y)
+                #sprite.speed.x=-sprite.speed.x
+                #sprite.pos.x=sprite.pos.x+sprite.speed.x
             if sprite.pos.y<64 or sprite.pos.y>self._height-64:
-                sprite.speed.y=-sprite.speed.y
-                sprite.pos.y=sprite.pos.y+sprite.speed.y
-            sprite.pos.x=sprite.pos.x+sprite.speed.x
-            sprite.pos.y=sprite.pos.y+sprite.speed.y
+                sprite.speed=pyglet.math.Vec2(sprite.speed.x,-sprite.speed.y)
+                #sprite.pos=pyglet.math.Vec2(sprite.pos.x,sprite.pos.y+sprite.speed.y)
+                #sprite.pos.y=sprite.pos.y+sprite.speed.y
+            sprite.pos=pyglet.math.Vec2(sprite.pos.x+sprite.speed.x,sprite.pos.y+sprite.speed.y)
             sprite.update(x=sprite.pos.x,y=sprite.pos.y)
 
     def on_draw(self):
