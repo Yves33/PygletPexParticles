@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "Particlesystem"
+version = "0.1.0"
+description = "pex/JSON particle system engine with pluggable renderers (pyglet Batch/Sprite or PyOpenGL, e.g. into an app-owned FBO)"
+readme = "Readme.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+pyglet = ["pyglet>=2.0"]
+gl = ["PyOpenGL>=3.1", "numpy", "Pillow"]
+editor-glfw = ["glfw", "imgui-bundle", "PyOpenGL>=3.1", "numpy", "Pillow"]
+all = ["pyglet>=2.0", "PyOpenGL>=3.1", "numpy", "Pillow", "glfw", "imgui-bundle"]
+
+[tool.setuptools]
+packages = ["Particlesystem"]

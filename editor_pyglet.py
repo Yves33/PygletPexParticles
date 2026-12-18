@@ -3,7 +3,7 @@ import os,sys,math,pathlib
 import pyglet
 from pyglet.gl import *
 from pyglet.window import key
-from particlesystem import ParticleSystem
+from Particlesystem import ParticleSystem
 import imgui
 from imgui.integrations.pyglet import create_renderer
 
@@ -59,10 +59,7 @@ def renderinterface():
         changed,t = imgui.combo("texture", textures.index(ps.texture_name), textures)
         if changed:
             ps.texture_path=ps.texture_path.replace(ps.texture_name,textures[t])
-            ps.texture_name=textures[t]
-            ps.texture=pyglet.image.load(ps.texture_path)
-            ps.texture.anchor_x = ps.texture.width // 2           ## center picture
-            ps.texture.anchor_y = ps.texture.height // 2
+            ps.set_texture(ps.texture_path)
         changed,ps.life_span=getfloat("lifespan", ps.life_span, 0.0, 10.0)
         changed,ps.life_span_variance = getfloat("lifespan_v", ps.life_span_variance, 0.0, 1.0)
         changed,ps.start_size = getfloat("start_size", ps.start_size, 0,70)
@@ -97,6 +94,7 @@ def renderinterface():
         changed,model = imgui.combo("load model", model, models)
         if changed:
             ps.stop()
+            ps.close()
             ps=ParticleSystem("resource/particles/"+models[model])
             ps.emitter_x=512
             ps.emitter_y=360
@@ -124,10 +122,6 @@ def on_draw():
 def on_key_press(symbol, modifiers):
     if imgui.get_io().want_capture_keyboard:
         return
-    if symbol==pyglet.window.key.J:
-        player.image=jumpanim
-    if symbol==pyglet.window.key.W:
-        player.image=walkanim
 
 def on_key_release(symbol, modifiers):
     if imgui.get_io().want_capture_keyboard:

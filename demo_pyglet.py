@@ -1,8 +1,10 @@
 #!/bin/env python3
+# pyglet version of the demo (see demo_glfw.py for the no-pyglet variant):
+# bouncing earth sprites + particle emitters via the pyglet Batch/Sprite renderer.
 import pyglet
 from pyglet.gl import *
 import random
-from particlesystem import ParticleSystem
+from Particlesystem import ParticleSystem
 
 class SpeedSprite(pyglet.sprite.Sprite):
     def __init__(self, *args, **kwargs):
@@ -46,6 +48,7 @@ class HelloWorldWindow(pyglet.window.Window):
         for i in range(len(self.emitters)-1,-1,-1): ## going backward as we will delete
             if not self.emitters[i].running and len(self.emitters[i].particles)<1:
                 print("removing particle generator")
+                self.emitters[i].close()
                 del self.emitters[i]
 
     def physics(self,dt):
